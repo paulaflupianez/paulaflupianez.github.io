@@ -142,7 +142,8 @@ nav{position:fixed;inset:0 0 auto;z-index:45;background:var(--granate);color:var
 nav a:hover{color:var(--soft)}
 footer{align-items:center}
 
-.hero{background:var(--granate);color:var(--paper-2);position:relative;overflow:hidden;padding-top:var(--nav);display:grid;place-items:center;min-height:calc(100svh - 7vw)}
+:root{--verse:clamp(20px,3vw,46px)}
+.hero{background:var(--granate);color:var(--paper-2);position:relative;overflow:hidden;padding-top:var(--nav);display:grid;place-items:center;min-height:calc(100svh - 1.35 * var(--verse))}
 .stage{position:relative;width:min(100vw,158svh);aspect-ratio:2.08;container-type:inline-size}
 .name{position:absolute;left:4%;top:12%;z-index:3;pointer-events:none;transform:rotate(-4deg)}
 .hero h1{font:bold 15.4cqw/.8 'Times New Roman',serif;letter-spacing:-.08em;text-shadow:.22cqw .27cqw var(--plum)}
@@ -163,7 +164,7 @@ footer{align-items:center}
 .print.out{transform:translate(78%,14%) rotate(35deg);opacity:0;z-index:6}
 .quote{overflow:hidden;background:var(--paper);color:var(--granate)}
 .ticker{display:flex;width:max-content;animation:travel 42s linear infinite}
-.ticker p{white-space:nowrap;font:italic 5.2vw/1.35 'Times New Roman',serif;letter-spacing:-.04em}
+.ticker p{white-space:nowrap;font:italic var(--verse)/1.35 'Times New Roman',serif;letter-spacing:-.04em}
 .quote:hover .ticker{animation-play-state:paused}
 @keyframes travel{to{transform:translateX(-50%)}}
 @keyframes sway{from{transform:rotate(-1.6deg) translateY(-1%)}to{transform:rotate(1.7deg) translateY(1.5%)}}
@@ -183,7 +184,7 @@ footer{align-items:center}
 }
 @media(max-aspect-ratio: 4/5){
 :root{--verse:clamp(19px,6.2vw,32px)}
-.hero{min-height:calc(100svh - 1.35 * var(--verse));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .stage{width:min(100vw,54svh,calc((100svh - var(--nav) - 1.35 * var(--verse)) / 1.58));aspect-ratio:1/1.58}
 .pile{width:61%;top:3%;right:19%}
 .name{top:55%;left:6%;width:88%}
@@ -191,7 +192,6 @@ footer{align-items:center}
 .name p{margin:8cqw 0 0 0;gap:1cqw}
 .name p span{font-size:4.25cqw}
 .name p span:nth-child(2){font-size:4.7cqw}
-.ticker p{font-size:var(--verse)}
 }
 
 @media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.hero{min-height:0;padding:calc(var(--nav) + 10vw) 0 12vw}}
@@ -267,13 +267,13 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 .rail .pic:hover{transform:rotate(0) scale(1.07)}
 
 @media(max-width:600px){.sec h2{font-size:11vw}.mail{font-size:7vw}.list li{gap:.3rem;grid-template-columns:3.5rem 1fr}.list .y{font-size:.92rem}}
-@media(prefers-reduced-motion:reduce){.ticker{animation:none;width:auto}.ticker p:first-child{white-space:normal;padding:1.5rem;font-size:clamp(23px,5vw,45px)}.ticker p+p{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker{animation:none;width:auto}.ticker p:first-child{white-space:normal;padding:1.5rem;font-size:min(var(--verse),36px)}.ticker p+p{display:none}}
 @media(max-width:720px){
   footer a{display:flex;align-items:center;min-height:44px}
   footer{gap:.25rem 1rem}
 }
 
-@media(max-height:500px) and (orientation:landscape){.ticker p{font-size:clamp(19px,3vw,28px)}}
+@media(max-height:500px) and (orientation:landscape){:root{--verse:clamp(19px,3vw,28px)}}
 @media(max-width:600px) and (prefers-reduced-motion:reduce){.ticker p:first-child{font-size:clamp(18px,5vw,23px)}}
 #agenda .list.sm,#agenda .sub{font-family:"Lora",Georgia,serif}
 </style>
