@@ -182,15 +182,16 @@ footer{align-items:center}
   #links{display:flex;justify-content:space-evenly;font-size:17px}
 }
 @media(max-aspect-ratio: 4/5){
-.hero{min-height:calc(100svh - 13vw)}
-.stage{width:min(100vw,54svh,calc((100svh - var(--nav) - 13vw) / 1.58));aspect-ratio:1/1.58}
+:root{--verse:clamp(19px,6.2vw,32px)}
+.hero{min-height:calc(100svh - 1.35 * var(--verse));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stage{width:min(100vw,54svh,calc((100svh - var(--nav) - 1.35 * var(--verse)) / 1.58));aspect-ratio:1/1.58}
 .pile{width:61%;top:3%;right:19%}
-.name{top:54%;left:6%}
-.hero h1{font-size:24cqw}
-.name p{margin:10cqw 0 0 0;gap:1cqw}
+.name{top:55%;left:6%;width:88%}
+.hero h1{width:max-content;white-space:nowrap;font-size:var(--fit,19cqw);line-height:.88}
+.name p{margin:8cqw 0 0 0;gap:1cqw}
 .name p span{font-size:4.25cqw}
 .name p span:nth-child(2){font-size:4.7cqw}
-.ticker p{font-size:9.6vw}
+.ticker p{font-size:var(--verse)}
 }
 
 @media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.hero{min-height:0;padding:calc(var(--nav) + 10vw) 0 12vw}}
@@ -272,6 +273,8 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
   footer{gap:.25rem 1rem}
 }
 
+@media(max-height:500px) and (orientation:landscape){.ticker p{font-size:clamp(19px,3vw,28px)}}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.ticker p:first-child{font-size:clamp(18px,5vw,23px)}}
 #agenda .list.sm,#agenda .sub{font-family:"Lora",Georgia,serif}
 </style>
 </head>
@@ -438,6 +441,19 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 <footer><span>© Paula F. Lupiáñez</span><a href="#portada">Volver arriba ↑</a></footer>
 
 <script>
+// El ancho de la cursiva cambia según la fuente disponible en el móvil.
+const portrait = matchMedia('(max-aspect-ratio: 4/5)');
+const title = document.querySelector('.hero h1');
+function fitTitle(){
+  title.style.removeProperty('--fit');
+  if (!portrait.matches) return;
+  const scale = title.parentElement.clientWidth * .95 / title.offsetWidth;
+  title.style.setProperty('--fit', Math.min(22, 19 * scale) + 'cqw');
+}
+fitTitle();
+new ResizeObserver(fitTitle).observe(document.querySelector('.stage'));
+portrait.addEventListener('change', fitTitle);
+document.fonts.ready.then(fitTitle);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const deck=document.querySelector('.deck'),prints=[...deck.children];
 let busy=false, idle=0;
