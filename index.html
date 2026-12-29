@@ -134,28 +134,31 @@ section,header{scroll-margin-top:var(--nav)}
 h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:.95}
 h2{font-size:clamp(2.6rem,7vw,5.4rem);margin-bottom:2.2rem}
 h3.sub{font-size:clamp(1.5rem,3vw,2.1rem);margin:3.4rem 0 .8rem}
-:root{--nav:60px}
+:root{--nav:48px}
 button{color:inherit;font:inherit;background:none;border:none}
 nav,#links{display:flex;align-items:center}
 nav{position:fixed;inset:0 0 auto;z-index:45;background:var(--granate);color:var(--paper);height:var(--nav);padding:0 4vw;justify-content:center}
-#links{gap:4vw;font:italic clamp(18px,1.7vw,34px)/1.2 Georgia,serif}
+#links{gap:4vw;font:italic clamp(15px,1.2vw,19px)/1.2 Georgia,serif}
 nav a:hover{color:var(--soft)}
 footer{align-items:center}
 
 :root{--verse:clamp(20px,3vw,46px)}
-.hero{background:var(--granate);color:var(--paper-2);position:relative;overflow:hidden;padding-top:var(--nav);display:grid;place-items:center;min-height:calc(100svh - 1.35 * var(--verse))}
-.stage{position:relative;width:min(100vw,158svh);aspect-ratio:2.08;container-type:inline-size}
-.name{position:absolute;left:4%;top:12%;z-index:3;pointer-events:none}
-.hero h1{text-align:center;margin-inline:auto;font:bold 15.4cqw/.8 'Times New Roman',serif;letter-spacing:-.08em;text-shadow:.22cqw .27cqw var(--plum)}
-.hero h1 i{font-size:1.02em;letter-spacing:-.075em}
-.name p{margin:6.5cqw 0 0;transform:rotate(1deg);display:flex;align-items:center;justify-content:center;color:var(--ink);gap:.45cqw}
-.name p span{display:inline-block;background:var(--soft);padding:.25em .38em;font:bold italic 2.45cqw/1 Georgia;letter-spacing:-.05em;transform:rotate(-5deg)}
-.name p span:nth-child(2){background:var(--paper);transform:rotate(3deg);font-family:'Times New Roman',serif;font-size:2.8cqw;font-style:normal}
-.name p span:last-child{transform:rotate(-2deg);background:var(--green);color:var(--paper-2)}
-.pile{position:absolute;right:8%;top:8%;width:32%;aspect-ratio:4/5}
+.hero{position:relative;overflow:hidden;background:var(--granate);color:var(--paper-2);margin-top:var(--nav);height:calc(100svh - var(--nav));isolation:isolate;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero picture,.hero img,.hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.hero img{object-position:center 39%}
+.hero::after{content:"";background:linear-gradient(90deg,#1d10096b,#1d100962 43%,transparent 63%),linear-gradient(0deg,#170e09c7,transparent 64%)}
+.stage{height:100%;container-type:inline-size;display:flex;align-items:center;padding:0 4vw}
+.name{width:53%;text-shadow:0 2px 12px #29120f30}
+.hero h1{text-align:center;margin-inline:auto;font:bold min(14cqw,26svh)/.85 'Times New Roman',serif;letter-spacing:-.07em}
+.hero h1 i{font-size:1.02em}
+.name p{margin:5.2cqw auto 0;display:flex;align-items:center;justify-content:center;gap:.55cqw;text-shadow:none;color:var(--ink);transform:rotate(1deg);white-space:nowrap;font:bold italic min(2.4cqw,4.4svh)/1 Georgia,serif;letter-spacing:-.05em}
+.name p span{background:var(--soft);padding:.25em .38em;transform:rotate(-5deg)}
+.name p span:nth-child(2){background:var(--paper);transform:rotate(3deg);font:normal bold 1.14em/1 'Times New Roman',serif}
+.name p span:last-child{background:var(--green);color:var(--paper-2);transform:rotate(-2deg)}
+.pile{position:relative;width:min(71%,458px);margin:12% auto;aspect-ratio:4/5;container-type:inline-size}
 .deck,.print,.print img{display:block;width:100%;height:100%}
 .deck{position:relative;cursor:pointer}
-.print{position:absolute;inset:0;padding:.75cqw;background:var(--paper-2);box-shadow:0 .4cqw 1cqw #40000050;transition:transform .65s cubic-bezier(.19,.8,.25,1),opacity .5s}
+.print{position:absolute;inset:0;padding:2.4cqw;background:var(--paper-2);box-shadow:0 .4cqw 1cqw #40000050;transition:transform .65s cubic-bezier(.19,.8,.25,1),opacity .5s}
 .print img{object-fit:cover}
 .print[data-order="0"]{transform:rotate(6deg);z-index:4}
 .print[data-order="1"]{transform:rotate(-9deg) translate(-6%,-2%);z-index:3}
@@ -174,30 +177,27 @@ footer{align-items:center}
 }
 #links a{display:flex;align-items:center;justify-content:center;min-height:44px}
 @media(max-width:720px){
-  :root{--nav:88px}
+  :root{--nav:72px}
   nav{padding:0 2vw}
-  #links{display:grid;grid-template-columns:1fr 1.4fr 1fr;width:100%;gap:0;font-size:clamp(15px,4.6vw,20px)}
+  #links a{min-height:36px}
+  #links{display:grid;grid-template-columns:1fr 1.4fr 1fr;width:100%;gap:0;font-size:clamp(14px,3.8vw,16px)}
 }
 @media(min-width:610px) and (max-width:720px){
-  :root{--nav:52px}
-  #links{display:flex;justify-content:space-evenly;font-size:17px}
+  :root{--nav:44px}
+  #links{display:flex;justify-content:space-evenly;font-size:15px}
 }
 @media(max-aspect-ratio: 4/5){
 :root{--verse:clamp(19px,6.2vw,32px)}
-.hero{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.stage{width:min(100vw,54svh,calc((100svh - var(--nav) - 1.35 * var(--verse)) / 1.58));aspect-ratio:1/1.58}
-.pile{width:61%;top:3%;right:19%}
-.name{top:57%;left:6%;width:88%}
-.hero h1{width:max-content;white-space:nowrap;font-size:var(--fit,19cqw);line-height:.88}
-.name p{margin:8cqw 0 0 0;gap:1cqw}
-.name p span{font-size:4.25cqw}
-.name p span:nth-child(2){font-size:4.7cqw}
+.hero img{object-position:center 36%}
+.hero::after{background:linear-gradient(0deg,#180e08d9,transparent 61%)}
+.stage{position:absolute;inset:auto 0 0;height:45%;justify-content:center}
+.name{width:100%}
+.hero h1{width:max-content;white-space:nowrap;font-size:var(--fit,19cqw);line-height:.86}
+.name p{margin-top:7cqw;font-size:min(4.5cqw,3.2svh);gap:1cqw}
 }
-
-@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){.hero{min-height:0;padding:calc(var(--nav) + 10vw) 0 12vw}}
-@media(max-height:500px) and (orientation:landscape){.stage{width:min(100vw,142svh)}}
-
-.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:4/5){.hero h1{font-size:min(var(--fit,19cqw),16svh)}}
+@media(max-width:900px){.pile{width:min(72%,410px);margin:12% auto}}
+/* botones */.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--paper-2);color:var(--ink);font-weight:700;padding:.6rem 1.6rem;border-radius:999px;transition:background .15s,transform .15s}
 .btn:hover{background:var(--soft);transform:translateY(-2px)}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -234,12 +234,6 @@ footer{align-items:center}
 /* bio */
 .row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .row p+p{margin-top:.8rem}
-.phone{width:min(100%,31rem);aspect-ratio:4/5;margin:0 auto;overflow:hidden;position:relative;background:var(--granate)}
-.slide{position:absolute;inset:0;opacity:0;animation:slide 10s infinite backwards}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide:first-child{animation-delay:-.3s}.slide:nth-child(2){animation-delay:2.2s}.slide:nth-child(3){animation-delay:4.7s}.slide:nth-child(4){animation-delay:7.2s}
-.phone:not(.visible) .slide,.phone:hover .slide{animation-play-state:paused}
-@keyframes slide{0%{opacity:0}3%{opacity:1}25%{opacity:1}28%{opacity:0}100%{opacity:0}}
 /* contacto */
 .mail{display:inline-block;font-weight:700;font-style:italic;font-size:clamp(1.5rem,6vw,4.6rem);letter-spacing:-.03em;line-height:1.15;border-bottom:3px solid currentColor;overflow-wrap:anywhere}
 .mail:hover{color:var(--soft)}
@@ -250,20 +244,19 @@ footer{background:var(--ink);color:var(--paper-2);display:flex;flex-wrap:wrap;ju
 .wave{position:absolute;z-index:1;pointer-events:none;width:120%;left:-10%;bottom:-8%}
 @media(max-width:900px){.libro,.row{grid-template-columns:1fr}}
 @media(max-width:560px){.list li{grid-template-columns:4.6rem 1fr}}
-@media(prefers-reduced-motion:reduce){.pile{animation:none}.print{transition:none}.slide{animation:none}.slide:first-child{opacity:1}.btn,nav a,.pic{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.pile{animation:none}.print{transition:none}.btn,nav a,.pic{transition:none}html{scroll-behavior:auto}}
 html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 28 28'%3E%3Cpath d='M3,3 L3,20 C3,21.5 5,22 6,21 C7.5,19.5 9,18 10.5,16.5 C11.5,15.5 12.5,17.5 14,20.5 L16.5,25.5 C17,26.5 18.5,26.5 19,25.5 L21.5,21.5 C22,20.5 22,19.5 21,18.5 L16.5,14 C15.5,13 17.5,12 18.5,11 L21,8.5 C22,7.5 21.5,5.5 20,5.5 L3,3 Z' fill='%23FDFBF7' stroke='%23FDFBF7' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M3,3 L3,20 C3,21.5 5,22 6,21 C7.5,19.5 9,18 10.5,16.5 C11.5,15.5 12.5,17.5 14,20.5 L16.5,25.5 C17,26.5 18.5,26.5 19,25.5 L21.5,21.5 C22,20.5 22,19.5 21,18.5 L16.5,14 C15.5,13 17.5,12 18.5,11 L21,8.5 C22,7.5 21.5,5.5 20,5.5 L3,3 Z' fill='%23801F2D' stroke='%23181818' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 4 4,auto}
 a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 28 28'%3E%3Cpath d='M3,3 L3,20 C3,21.5 5,22 6,21 C7.5,19.5 9,18 10.5,16.5 C11.5,15.5 12.5,17.5 14,20.5 L16.5,25.5 C17,26.5 18.5,26.5 19,25.5 L21.5,21.5 C22,20.5 22,19.5 21,18.5 L16.5,14 C15.5,13 17.5,12 18.5,11 L21,8.5 C22,7.5 21.5,5.5 20,5.5 L3,3 Z' fill='%23181818' stroke='%23181818' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M3,3 L3,20 C3,21.5 5,22 6,21 C7.5,19.5 9,18 10.5,16.5 C11.5,15.5 12.5,17.5 14,20.5 L16.5,25.5 C17,26.5 18.5,26.5 19,25.5 L21.5,21.5 C22,20.5 22,19.5 21,18.5 L16.5,14 C15.5,13 17.5,12 18.5,11 L21,8.5 C22,7.5 21.5,5.5 20,5.5 L3,3 Z' fill='%23FDFBF7' stroke='%23801F2D' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 4 4,pointer}
-.duo{gap:0}.duo .pic,.phone{border:8px solid var(--paper-2);transform:rotate(-7deg);box-shadow:0 6px 18px #24162450}
+.duo{gap:0}.duo .pic{border:8px solid var(--paper-2);transform:rotate(-7deg);box-shadow:0 6px 18px #24162450}
 .duo .pic+ .pic{transform:rotate(6deg);margin-left:-1rem}
-.phone{transform:rotate(4deg);width:min(90%,27rem)}
 .sec h2{font-family:Georgia,serif;font-style:italic;letter-spacing:-.07em}
 #revistas h2,#contacto h2,.kick{color:var(--paper-2)}
 #proyectos h2,.big{color:var(--soft)}
 #revistas h2{max-width:21ch}
 #bio h2{color:var(--granate)}
 .rail{padding-block:2rem;scrollbar-width:none}
-.rail .pic:nth-child(odd){transform:rotate(-4deg)}
-.rail .pic:nth-child(even){transform:rotate(4deg)}
+.rail .pic.odd{transform:rotate(-4deg)}
+.rail .pic.even{transform:rotate(4deg)}
 .rail .pic:hover{transform:rotate(0) scale(1.07)}
 
 @media(max-width:600px){.sec h2{font-size:11vw}.mail{font-size:7vw}.list li{gap:.3rem;grid-template-columns:3.5rem 1fr}.list .y{font-size:.92rem}}
@@ -286,19 +279,21 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 </nav>
 <main id="contenido">
 <header id="portada" class="hero">
+<picture>
+    <source type="image/avif" media="(min-aspect-ratio: 4/3)"
+      srcset="fotos/horizontal-1024.avif 1024w, fotos/horizontal-1536.avif 1536w, fotos/horizontal-1920.avif 1920w, fotos/horizontal-2350.avif 2350w" sizes="100vw">
+    <source type="image/avif" media="(max-aspect-ratio: 9/16)"
+      srcset="fotos/movil-576.avif 576w, fotos/movil-864.avif 864w, fotos/movil-1152.avif 1152w" sizes="56.25vh">
+    <source type="image/avif"
+      srcset="fotos/vertical-720.avif 720w, fotos/vertical-1080.avif 1080w, fotos/vertical-1440.avif 1440w, fotos/vertical-1920.avif 1920w" sizes="max(100vw, 75vh)">
+    <img src="fotos/paula.webp" alt="Retrato de Paula F. Lupiáñez" width="1175" height="1567" fetchpriority="high" decoding="async" onerror="this.remove()">
+  </picture>
 <div class="stage">
   <div class="name">
     <h1>Paula F.<br><i>Lupiáñez</i></h1>
     <p><span>Escritora,</span> <span>traductora</span> <span>y maquetadora</span></p>
   </div>
-  <div class="pile">
-    <button class="deck" aria-label="Pasar a la siguiente foto">
-    <span class="print" data-order="0"><img src="fotos/bio-2-496.webp" srcset="fotos/bio-2-496.webp 496w, fotos/bio-2.webp 992w" sizes="(max-width: 720px) 57vw, 34vw" width="496" height="620" alt="Paula F. Lupiáñez entre flores de colores" fetchpriority="high" decoding="async" onerror="this.remove()"></span>
-<span class="print" data-order="1"><img src="fotos/bio-1-496.webp" srcset="fotos/bio-1-496.webp 496w, fotos/bio-1-992.webp 992w" sizes="(max-width: 720px) 57vw, 34vw" width="496" height="620" alt="Paula F. Lupiáñez, retrato 1" loading="eager" decoding="async" onerror="this.remove()"></span>
-<span class="print" data-order="2"><img src="fotos/bio-4-496.webp" srcset="fotos/bio-4-496.webp 496w, fotos/bio-4-992.webp 992w" sizes="(max-width: 720px) 57vw, 34vw" width="496" height="620" alt="Paula F. Lupiáñez, retrato 4" loading="eager" decoding="async" onerror="this.remove()"></span>
-<span class="print" data-order="3"><img src="fotos/agenda-2-496.webp" srcset="fotos/agenda-2-496.webp 496w, fotos/agenda-2-992.webp 992w" sizes="(max-width: 720px) 57vw, 34vw" width="496" height="620" alt="Paula F. Lupiáñez, retrato 3" loading="eager" decoding="async" onerror="this.remove()"></span>
-    </button>
-  </div>
+  
 </div>
 </header>
 <section class="quote" aria-label="Versos"><div class="ticker"><p>pero las palabras son como moscas, zumban, se escapan, se posan sobre la fruta que se pudre en la encimera. &nbsp;</p><p aria-hidden="true">pero las palabras son como moscas, zumban, se escapan, se posan sobre la fruta que se pudre en la encimera. &nbsp;</p></div></section>
@@ -377,7 +372,7 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     <h2 id="h-agenda">Eventos</h2>
     <time class="date" datetime="2027-03-09">09.03.27</time>
     <p class="place">Madrid · Círculo de Bellas Artes · mesa redonda «Alt Lit» junto a Carolina Yuste y Nieves Chillón</p>
-    <div class="rail">
+    <div class="rail auto">
       <figure class="pic"><img src="fotos/agenda-1-300.webp" srcset="fotos/agenda-1-300.webp 300w, fotos/agenda-1-600.webp 600w" sizes="clamp(208px, 23vw, 288px)" width="300" height="375" alt="Lectura o evento literario 1" loading="lazy" decoding="async" onerror="this.remove()"></figure>
       <figure class="pic"><img src="fotos/agenda-2-496.webp" srcset="fotos/agenda-2-496.webp 496w, fotos/agenda-2-992.webp 992w" sizes="clamp(208px, 23vw, 288px)" width="496" height="620" alt="Lectura o evento literario 2" loading="lazy" decoding="async" onerror="this.remove()"></figure>
       <figure class="pic"><img src="fotos/agenda-3-300.webp" srcset="fotos/agenda-3-300.webp 300w, fotos/agenda-3-600.webp 600w" sizes="clamp(208px, 23vw, 288px)" width="300" height="375" alt="Lectura o evento literario 3" loading="lazy" decoding="async" onerror="this.remove()"></figure>
@@ -412,12 +407,14 @@ a,button,.btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
           <li><span class="y">2023</span><span><strong>Premio Málagacrea</strong><span class="d">Categoría de poesía, por <em>El lenguaje dictó y yo callé</em>.</span></span></li>
         </ul>
       </div>
-      <div class="phone" role="group" aria-label="Fotos de Paula">
-        <div class="slide"><img src="fotos/bio-1-496.webp" srcset="fotos/bio-1-496.webp 496w, fotos/bio-1-992.webp 992w" sizes="(max-width: 900px) min(496px, 90vw), min(496px, 43vw)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 1" loading="lazy" decoding="async" onerror="this.remove()"></div>
-        <div class="slide"><img src="fotos/bio-2-496.webp" srcset="fotos/bio-2-496.webp 496w, fotos/bio-2.webp 992w" sizes="(max-width: 900px) min(496px, 90vw), min(496px, 43vw)" width="496" height="620" alt="Paula F. Lupiáñez entre flores de colores" loading="lazy" decoding="async" onerror="this.remove()"></div>
-        <div class="slide"><img src="fotos/agenda-2-496.webp" srcset="fotos/agenda-2-496.webp 496w, fotos/agenda-2-992.webp 992w" sizes="(max-width: 900px) min(496px, 90vw), min(496px, 43vw)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 3" loading="lazy" decoding="async" onerror="this.remove()"></div>
-        <div class="slide"><img src="fotos/bio-4-496.webp" srcset="fotos/bio-4-496.webp 496w, fotos/bio-4-992.webp 992w" sizes="(max-width: 900px) min(496px, 90vw), min(496px, 43vw)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 4" loading="lazy" decoding="async" onerror="this.remove()"></div>
-      </div>
+      <div class="pile">
+    <button class="deck" aria-label="Pasar a la siguiente foto">
+    <span class="print" data-order="0"><img src="fotos/bio-2-496.webp" srcset="fotos/bio-2-496.webp 496w, fotos/bio-2.webp 992w" sizes="(max-width: 900px) min(65vw, 410px), min(34vw, 458px)" width="496" height="620" alt="Paula F. Lupiáñez entre flores de colores" loading="lazy" decoding="async" onerror="this.remove()"></span>
+<span class="print" data-order="1"><img src="fotos/bio-1-496.webp" srcset="fotos/bio-1-496.webp 496w, fotos/bio-1-992.webp 992w" sizes="(max-width: 900px) min(65vw, 410px), min(34vw, 458px)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 1" loading="lazy" decoding="async" onerror="this.remove()"></span>
+<span class="print" data-order="2"><img src="fotos/bio-4-496.webp" srcset="fotos/bio-4-496.webp 496w, fotos/bio-4-992.webp 992w" sizes="(max-width: 900px) min(65vw, 410px), min(34vw, 458px)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 4" loading="lazy" decoding="async" onerror="this.remove()"></span>
+<span class="print" data-order="3"><img src="fotos/agenda-2-496.webp" srcset="fotos/agenda-2-496.webp 496w, fotos/agenda-2-992.webp 992w" sizes="(max-width: 900px) min(65vw, 410px), min(34vw, 458px)" width="496" height="620" alt="Paula F. Lupiáñez, retrato 3" loading="lazy" decoding="async" onerror="this.remove()"></span>
+    </button>
+  </div>
     </div>
   </div>
 </section>
@@ -475,25 +472,39 @@ const observer=new IntersectionObserver(entries=>{
   }
 });
 observer.observe(deck);
-observer.observe(document.querySelector('.phone'));
+
 setInterval(()=>{if(!reduce.matches&&!document.hidden&&visible.has(deck)&&Date.now()>idle&&!(matchMedia('(hover:hover)').matches && deck.matches(':hover,:focus-visible')))advance()},3900);
 document.querySelectorAll('.rail.auto').forEach(rail=>{
   const cards=[...rail.children];
-  cards.forEach(card=>{
-    const twin=card.cloneNode(true);
-    twin.setAttribute('aria-hidden','true');
-    rail.append(twin);
-  });
+  cards.forEach((card,i)=>card.classList.add(i%2?'even':'odd'));
+  let length=0,position=0,hold=0,last=0;
+  function layout(){
+    rail.querySelectorAll('[data-copy]').forEach(node=>node.remove());
+    const gap=parseFloat(getComputedStyle(rail).columnGap);
+    length=(parseFloat(getComputedStyle(cards[0]).width)+gap)*cards.length;
+    if(!length||reduce.matches)return;
+    const copies=Math.ceil(rail.clientWidth/length);
+    for(let i=0;i<copies;i++){
+      cards.forEach(card=>{
+        const twin=card.cloneNode(true);
+        twin.dataset.copy='';
+        twin.setAttribute('aria-hidden','true');
+        rail.append(twin);
+      });
+    }
+  }
+  new ResizeObserver(layout).observe(rail);
+  reduce.addEventListener('change',layout);
   observer.observe(rail);
-  let hold=0,position=0,last=0;
-  ['touchstart','pointerdown','wheel'].forEach(event=>rail.addEventListener(event,()=>hold=performance.now()+3600,{passive:true}));
+  function rest(){hold=performance.now()+3200}
+  ['touchstart','touchmove','touchend','pointerdown','wheel'].forEach(event=>rail.addEventListener(event,rest,{passive:true}));
   function tick(now){
     const delta=Math.min(50,now-last);
     last=now;
-    if(visible.has(rail)&&!reduce.matches&&now>hold&&!(matchMedia('(hover:hover)').matches && rail.matches(':hover,:focus-within'))){
-      const length=rail.children[cards.length].offsetLeft-cards[0].offsetLeft;
-      if(length>0){position=(position+delta*.047)%length;rail.scrollLeft=position}
-    }else position=rail.scrollLeft;
+    if(visible.has(rail)&&length&&!reduce.matches&&now>hold){
+      position=(position+delta*.052)%length;
+      rail.scrollLeft=position;
+    }else if(visible.has(rail))position=rail.scrollLeft;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
